@@ -1,0 +1,225 @@
+@startuml
+namespace GOlang {
+    class "Array" as Array_generic_T <<[T]>> {
+        - data []T
+        - size int
+
+        - resize(newCapacity int) 
+
+        + Add(element T) 
+        + Insert(index int, element T) error
+        + Remove(index int) error
+        + Get(index int) (T, error)
+        + Set(index int, element T) error
+        + Size() int
+        + Capacity() int
+        + IsEmpty() bool
+        + Clear() 
+        + Print() 
+        + Serialize(w io.Writer) error
+        + Deserialize(r io.Reader) error
+
+    }
+    class "T" <<type parameter>> {
+        constraints: any
+    }
+    class "DoubleList" as DoubleList_generic_T <<[T]>> {
+        - head *doubleNode
+        - tail *doubleNode
+        - size int
+
+        + Clone() *DoubleList
+        + PushFront(element T) 
+        + PushBack(element T) 
+        + Insert(index int, element T) error
+        + PopFront() error
+        + PopBack() error
+        + Remove(index int) error
+        + RemoveValue(value T) 
+        + Get(index int) (*T, error)
+        + Front() (*T, error)
+        + Back() (*T, error)
+        + GetSize() int
+        + IsEmpty() bool
+        + Clear() 
+        + Find(value T) bool
+        + Print() 
+        + PrintReverse() 
+        + SerializeBinary(out io.Writer) error
+        + DeserializeBinary(in io.Reader) error
+        + SerializeText(out io.Writer) 
+        + DeserializeText(in io.Reader) error
+
+    }
+    class "ForwardList" as ForwardList_generic_T <<[T]>> {
+        - head *forwardNode
+        - size int
+
+        + Clone() *ForwardList
+        + PushFront(element T) 
+        + PushBack(element T) 
+        + Insert(index int, element T) error
+        + PopFront() error
+        + Remove(index int) error
+        + RemoveValue(value T) 
+        + Get(index int) (*T, error)
+        + Front() (*T, error)
+        + GetSize() int
+        + IsEmpty() bool
+        + Clear() 
+        + Find(value T) bool
+        + Print() 
+        + SerializeBinary(out io.Writer) error
+        + DeserializeBinary(in io.Reader) error
+        + SerializeText(out io.Writer) 
+        + DeserializeText(in io.Reader) error
+
+    }
+    class "FullBinaryTree" as FullBinaryTree_generic_T <<[T]>> {
+        - root *node
+        - size int
+
+        + Clone() *FullBinaryTree
+        + Clear() 
+        + IsEmpty() bool
+        + GetSize() int
+        + Insert(value T) 
+        + Find(value T) bool
+        + Remove(value T) 
+        + IsFullBinaryTree() bool
+        + Print() 
+        + PrintInOrder() 
+        + Serialize(out io.Writer) error
+        + Deserialize(in io.Reader) error
+        + SerializeText(out io.Writer) error
+        + DeserializeText(in io.Reader) error
+
+    }
+    class "HashTable" as HashTable_generic_K_V <<[K, V]>> {
+        - buckets []*entry
+        - size int
+        - bucketCount int
+
+        - hash(key K) int
+        - rehash() 
+
+        + Insert(key K, value V) 
+        + Remove(key K) error
+        + Get(key K) (V, error)
+        + Find(key K) bool
+        + GetSize() int
+        + GetBucketCount() int
+        + IsEmpty() bool
+        + Clear() 
+        + LoadFactor() float64
+        + Print() 
+        + Serialize(out io.Writer) error
+        + Deserialize(in io.Reader) error
+        + SerializeText(out io.Writer) error
+        + DeserializeText(in io.Reader) error
+
+    }
+    class "K" <<type parameter>> {
+        constraints: comparable
+    }
+    class "V" <<type parameter>> {
+        constraints: any
+    }
+    class "Queue" as Queue_generic_T <<[T]>> {
+        - frontNode *qNode
+        - backNode *qNode
+        - size int
+
+        + Clone() *Queue
+        + Enqueue(element T) 
+        + Dequeue() error
+        + Front() (T, error)
+        + Back() (T, error)
+        + Size() int
+        + IsEmpty() bool
+        + Clear() 
+        + Print() 
+        + Serialize(w io.Writer) error
+        + Deserialize(r io.Reader) error
+        + SerializeText(w io.Writer) error
+        + DeserializeText(r io.Reader) error
+
+    }
+    class "Stack" as Stack_generic_T <<[T]>> {
+        - topNode *sNode
+        - size int
+
+        + Clone() *Stack
+        + Push(element T) 
+        + Pop() error
+        + Top() (T, error)
+        + Size() int
+        + IsEmpty() bool
+        + Clear() 
+        + Print() 
+        + Serialize(w io.Writer) error
+        + Deserialize(r io.Reader) error
+        + SerializeText(w io.Writer) error
+        + DeserializeText(r io.Reader) error
+
+    }
+    class "doubleNode" as doubleNode_generic_T <<[T]>> {
+        + Data T
+        + Next *doubleNode
+        + Prev *doubleNode
+
+    }
+    class "entry" as entry_generic_K_V <<[K, V]>> {
+        + Key K
+        + Value V
+        + Next *entry
+
+    }
+    class "entryData" as entryData_generic_K_V <<[K, V]>> {
+        + Key K
+        + Value V
+
+    }
+    class "forwardNode" as forwardNode_generic_T <<[T]>> {
+        + Data T
+        + Next *forwardNode
+
+    }
+    class "node" as node_generic_T <<[T]>> {
+        + Data T
+        + Left *node
+        + Right *node
+
+    }
+    class "qNode" as qNode_generic_T <<[T]>> {
+        - data T
+        - next *qNode
+
+    }
+    class "sNode" as sNode_generic_T <<[T]>> {
+        - data T
+        - next *sNode
+
+    }
+}
+
+
+"T" <-- "param" "Array_generic_T"
+"T" <-- "param" "DoubleList_generic_T"
+"T" <-- "param" "ForwardList_generic_T"
+"T" <-- "param" "FullBinaryTree_generic_T"
+"K" <-- "param" "HashTable_generic_K_V"
+"V" <-- "param" "HashTable_generic_K_V"
+"T" <-- "param" "Queue_generic_T"
+"T" <-- "param" "Stack_generic_T"
+"T" <-- "param" "doubleNode_generic_T"
+"K" <-- "param" "entry_generic_K_V"
+"V" <-- "param" "entry_generic_K_V"
+"K" <-- "param" "entryData_generic_K_V"
+"V" <-- "param" "entryData_generic_K_V"
+"T" <-- "param" "forwardNode_generic_T"
+"T" <-- "param" "node_generic_T"
+"T" <-- "param" "qNode_generic_T"
+"T" <-- "param" "sNode_generic_T"
+
+@enduml
